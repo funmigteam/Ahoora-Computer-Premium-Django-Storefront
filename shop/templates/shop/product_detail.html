@@ -1,0 +1,82 @@
+{% extends 'shop/base.html' %}
+{% load static shop_extras %}
+
+{% block title %}{{ product.name }} | {{ shop_info.shop_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="breadcrumb reveal-up">
+            <a href="{% url 'shop:home' %}">خانه</a> /
+            <a href="{% url 'shop:product_list' %}">محصولات</a> /
+            <span>{{ product.name }}</span>
+        </div>
+
+        <div class="product-detail-grid reveal-up">
+            <div class="product-detail-image tilt-card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    {% svg_icon product.category.icon_class|default:'laptop' 'product-placeholder-icon-lg' %}
+                {% endif %}
+                {% if product.discount_percent %}
+                    <span class="badge-discount">٪{{ product.discount_percent }}-</span>
+                {% endif %}
+            </div>
+
+            <div class="product-detail-info">
+                {% if product.category %}
+                <span class="cat-tag">{{ product.category.name }}</span>
+                {% endif %}
+                <h1>{{ product.name }}</h1>
+                <p class="product-short-desc">{{ product.short_description }}</p>
+
+                <div class="price-box">
+                    <span class="price-lg">{{ product.price|toman }}</span>
+                    {% if product.old_price %}
+                        <span class="old-price">{{ product.old_price|toman }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="stock-status {% if product.in_stock %}in-stock{% else %}no-stock{% endif %}">
+                    {% if product.in_stock %}
+                        {% svg_icon 'check' %} موجود در انبار ({{ product.stock }} عدد)
+                    {% else %}
+                        ناموجود
+                    {% endif %}
+                </div>
+
+                <div class="product-full-desc">
+                    {{ product.description|linebreaks }}
+                </div>
+
+                <a href="{% url 'shop:contact' %}" class="btn btn-primary btn-lg">
+                    استعلام قیمت و خرید {% svg_icon 'phone' %}
+                </a>
+            </div>
+        </div>
+
+        {% if related_products %}
+        <h2 class="section-title reveal-up" style="margin-top:4rem">محصولات مرتبط</h2>
+        <div class="product-grid">
+            {% for p in related_products %}
+            <div class="product-card tilt-card reveal-up">
+                <div class="product-thumb">
+                    {% if p.image %}
+                        <img src="{{ p.image.url }}" alt="{{ p.name }}" loading="lazy">
+                    {% else %}
+                        {% svg_icon p.category.icon_class|default:'laptop' 'product-placeholder-icon' %}
+                    {% endif %}
+                </div>
+                <h3>{{ p.name }}</h3>
+                <div class="product-price-row">
+                    <span class="price">{{ p.price|toman }}</span>
+                </div>
+                <a href="{{ p.get_absolute_url }}" class="btn btn-small">مشاهده جزئیات</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% load static shop_extras %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{{ shop_info.shop_name }}{% endblock %}</title>
+<meta name="description" content="{{ shop_info.tagline }}">
+<link rel="stylesheet" href="{% static 'shop/css/style.css' %}">
+{% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+<canvas id="bg-canvas"></canvas>
+
+<div id="page-loader">
+    <div class="loader-logo">
+        <span>{{ shop_info.shop_name|slice:":1" }}</span>
+    </div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+        <a href="{% url 'shop:home' %}" class="brand">
+            {% svg_icon 'chip' 'brand-icon' %}
+            <span>{{ shop_info.shop_name }}</span>
+        </a>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="{% url 'shop:home' %}">خانه</a>
+            <a href="{% url 'shop:product_list' %}">محصولات</a>
+            <a href="{% url 'shop:services' %}">خدمات کامپیوتری</a>
+            <a href="{% url 'shop:contact' %}">تماس با ما</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="tel:{{ shop_info.phone }}" class="header-phone">
+                {% svg_icon 'phone' %} <span>{{ shop_info.phone }}</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="باز کردن منو">
+                {% svg_icon 'menu' %}
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+{% if messages %}
+    <div class="container">
+        {% for message in messages %}
+            <div class="alert-box">{% svg_icon 'check' %} {{ message }}</div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-col">
+            <div class="brand footer-brand">
+                {% svg_icon 'chip' 'brand-icon' %}
+                <span>{{ shop_info.shop_name }}</span>
+            </div>
+            <p>{{ shop_info.about_text }}</p>
+            <div class="social-links">
+                {% if shop_info.telegram %}<a href="#" title="تلگرام">{% svg_icon 'telegram' %}</a>{% endif %}
+                {% if shop_info.instagram %}<a href="#" title="اینستاگرام">{% svg_icon 'instagram' %}</a>{% endif %}
+                {% if shop_info.whatsapp %}<a href="#" title="واتس‌اپ">{% svg_icon 'whatsapp' %}</a>{% endif %}
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>دسترسی سریع</h4>
+            <a href="{% url 'shop:home' %}">خانه</a>
+            <a href="{% url 'shop:product_list' %}">محصولات</a>
+            <a href="{% url 'shop:services' %}">خدمات کامپیوتری</a>
+            <a href="{% url 'shop:contact' %}">تماس با ما</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>اطلاعات تماس</h4>
+            <p>{% svg_icon 'location' %} {{ shop_info.address }}</p>
+            <p>{% svg_icon 'phone' %} {{ shop_info.phone }}{% if shop_info.mobile %} - {{ shop_info.mobile }}{% endif %}</p>
+            {% if shop_info.email %}<p>{% svg_icon 'mail' %} {{ shop_info.email }}</p>{% endif %}
+            <p>{% svg_icon 'clock' %} {{ shop_info.working_hours }}</p>
+        </div>
+    </div>
+    <div class="footer-bottom container">
+        <p>© {{ shop_info.shop_name }} - تمامی حقوق محفوظ است.</p>
+    </div>
+</footer>
+
+<script src="{% static 'shop/js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

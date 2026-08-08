@@ -1,0 +1,146 @@
+{% extends 'shop/base.html' %}
+{% load static shop_extras humanize %}
+
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-grid-lines"></div>
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+
+    <div class="container hero-inner">
+        <div class="hero-text reveal-up">
+            <span class="hero-badge">{% svg_icon 'chip' %} فروشگاه و خدمات کامپیوتری</span>
+            <h1 class="hero-title">
+                <span id="typewriter" data-words="قدرت.,سرعت.,اعتماد."></span>
+                <br>همه‌جا با <span class="grad-text">{{ shop_info.shop_name }}</span>
+            </h1>
+            <p class="hero-desc">{{ shop_info.tagline }}</p>
+            <div class="hero-buttons">
+                <a href="{% url 'shop:product_list' %}" class="btn btn-primary">
+                    مشاهده محصولات {% svg_icon 'cart' %}
+                </a>
+                <a href="{% url 'shop:services' %}" class="btn btn-outline">
+                    خدمات تعمیرات {% svg_icon 'tools' %}
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual reveal-up" style="--delay:.2s">
+            <div class="floating-card card-1">{% svg_icon 'laptop' %}</div>
+            <div class="floating-card card-2">{% svg_icon 'cpu' %}</div>
+            <div class="floating-card card-3">{% svg_icon 'network' %}</div>
+            <div class="hero-orb"></div>
+        </div>
+    </div>
+
+    <div class="scroll-hint">
+        <span></span>
+        <p>اسکرول کنید</p>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="container stats-grid">
+        <div class="stat-item reveal-up">
+            <span class="stat-number" data-target="12">0</span>
+            <p>سال تجربه</p>
+        </div>
+        <div class="stat-item reveal-up" style="--delay:.1s">
+            <span class="stat-number" data-target="5400">0</span>
+            <p>مشتری راضی</p>
+        </div>
+        <div class="stat-item reveal-up" style="--delay:.2s">
+            <span class="stat-number" data-target="980">0</span>
+            <p>دستگاه تعمیرشده</p>
+        </div>
+        <div class="stat-item reveal-up" style="--delay:.3s">
+            <span class="stat-number" data-target="24">0</span>
+            <p>پشتیبانی (ساعت)</p>
+        </div>
+    </div>
+</section>
+
+{% if categories %}
+<section class="section">
+    <div class="container">
+        <h2 class="section-title reveal-up">دسته‌بندی محصولات</h2>
+        <div class="cat-grid">
+            {% for cat in categories %}
+            <a href="{% url 'shop:product_list' %}?category={{ cat.slug }}" class="cat-card reveal-up" style="--delay:{{ forloop.counter0|add:'0' }}0ms">
+                {% svg_icon cat.icon_class|default:'laptop' 'cat-icon' %}
+                <span>{{ cat.name }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if featured_products %}
+<section class="section section-alt">
+    <div class="container">
+        <h2 class="section-title reveal-up">محصولات ویژه</h2>
+        <div class="product-grid">
+            {% for product in featured_products %}
+            <div class="product-card tilt-card reveal-up" style="--delay:{{ forloop.counter0 }}00ms">
+                {% if product.discount_percent %}
+                <span class="badge-discount">٪{{ product.discount_percent }}-</span>
+                {% endif %}
+                <div class="product-thumb">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+                    {% else %}
+                        {% svg_icon product.category.icon_class|default:'laptop' 'product-placeholder-icon' %}
+                    {% endif %}
+                </div>
+                <h3>{{ product.name }}</h3>
+                <p class="product-desc">{{ product.short_description }}</p>
+                <div class="product-price-row">
+                    <span class="price">{{ product.price|toman }}</span>
+                    {% if product.old_price %}
+                        <span class="old-price">{{ product.old_price|toman }}</span>
+                    {% endif %}
+                </div>
+                <a href="{{ product.get_absolute_url }}" class="btn btn-small">مشاهده جزئیات</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if services %}
+<section class="section">
+    <div class="container">
+        <h2 class="section-title reveal-up">خدمات کامپیوتری ما</h2>
+        <div class="service-grid">
+            {% for service in services %}
+            <div class="service-card reveal-up" style="--delay:{{ forloop.counter0 }}00ms">
+                <div class="service-icon">{% svg_icon service.icon_class 'service-icon-svg' %}</div>
+                <h3>{{ service.title }}</h3>
+                <p>{{ service.description|truncatewords:15 }}</p>
+                {% if service.price_from %}
+                <span class="service-price">شروع از {{ service.price_from|toman }}</span>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        <div class="center-btn reveal-up">
+            <a href="{% url 'shop:services' %}" class="btn btn-primary">مشاهده همه خدمات</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="cta-section">
+    <div class="container cta-inner reveal-up">
+        <h2>نیاز به تعمیر یا مشاوره خرید دارید؟</h2>
+        <p>کارشناسان ما آماده پاسخگویی به شما هستند.</p>
+        <a href="{% url 'shop:contact' %}" class="btn btn-primary btn-lg">تماس با ما {% svg_icon 'phone' %}</a>
+    </div>
+</section>
+
+{% endblock %}

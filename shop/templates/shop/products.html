@@ -1,0 +1,77 @@
+{% extends 'shop/base.html' %}
+{% load static shop_extras %}
+
+{% block title %}محصولات | {{ shop_info.shop_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container reveal-up">
+        <h1>محصولات فروشگاه</h1>
+        <p>جدیدترین و باکیفیت‌ترین قطعات و تجهیزات کامپیوتری</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <form method="get" class="filter-bar reveal-up">
+            <div class="search-box">
+                {% svg_icon 'search' %}
+                <input type="text" name="q" value="{{ query }}" placeholder="جستجوی محصول...">
+            </div>
+            <div class="cat-filters">
+                <a href="{% url 'shop:product_list' %}" class="{% if not selected_category %}active{% endif %}">همه</a>
+                {% for cat in categories %}
+                <a href="?category={{ cat.slug }}" class="{% if selected_category == cat.slug %}active{% endif %}">{{ cat.name }}</a>
+                {% endfor %}
+            </div>
+            <button type="submit" class="btn btn-small">اعمال فیلتر</button>
+        </form>
+
+        {% if page_obj %}
+        <div class="product-grid">
+            {% for product in page_obj %}
+            <div class="product-card tilt-card reveal-up" style="--delay:{{ forloop.counter0|add:'0' }}ms">
+                {% if product.discount_percent %}
+                <span class="badge-discount">٪{{ product.discount_percent }}-</span>
+                {% endif %}
+                <div class="product-thumb">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+                    {% else %}
+                        {% svg_icon product.category.icon_class|default:'laptop' 'product-placeholder-icon' %}
+                    {% endif %}
+                </div>
+                <h3>{{ product.name }}</h3>
+                <p class="product-desc">{{ product.short_description }}</p>
+                <div class="product-price-row">
+                    <span class="price">{{ product.price|toman }}</span>
+                    {% if product.old_price %}
+                        <span class="old-price">{{ product.old_price|toman }}</span>
+                    {% endif %}
+                </div>
+                {% if not product.in_stock %}
+                    <span class="out-of-stock">ناموجود</span>
+                {% endif %}
+                <a href="{{ product.get_absolute_url }}" class="btn btn-small">مشاهده جزئیات</a>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if page_obj.has_other_pages %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}{% if selected_category %}&category={{ selected_category }}{% endif %}{% if query %}&q={{ query }}{% endif %}">قبلی</a>
+            {% endif %}
+            <span>صفحه {{ page_obj.number }} از {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}{% if selected_category %}&category={{ selected_category }}{% endif %}{% if query %}&q={{ query }}{% endif %}">بعدی</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% else %}
+        <p class="empty-state">محصولی یافت نشد.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

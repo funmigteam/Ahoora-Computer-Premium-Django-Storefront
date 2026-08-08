@@ -1,0 +1,73 @@
+{% extends 'shop/base.html' %}
+{% load static shop_extras %}
+
+{% block title %}تماس با ما | {{ shop_info.shop_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container reveal-up">
+        <h1>تماس با ما</h1>
+        <p>خوشحال می‌شویم صدای شما را بشنویم</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container contact-grid">
+        <div class="contact-info reveal-up">
+            <div class="info-card">
+                {% svg_icon 'location' 'info-icon' %}
+                <div>
+                    <h4>آدرس فروشگاه</h4>
+                    <p>{{ shop_info.address }}</p>
+                </div>
+            </div>
+            <div class="info-card">
+                {% svg_icon 'phone' 'info-icon' %}
+                <div>
+                    <h4>شماره تماس</h4>
+                    <p><a href="tel:{{ shop_info.phone }}">{{ shop_info.phone }}</a></p>
+                    {% if shop_info.mobile %}<p><a href="tel:{{ shop_info.mobile }}">{{ shop_info.mobile }}</a></p>{% endif %}
+                </div>
+            </div>
+            {% if shop_info.email %}
+            <div class="info-card">
+                {% svg_icon 'mail' 'info-icon' %}
+                <div>
+                    <h4>ایمیل</h4>
+                    <p>{{ shop_info.email }}</p>
+                </div>
+            </div>
+            {% endif %}
+            <div class="info-card">
+                {% svg_icon 'clock' 'info-icon' %}
+                <div>
+                    <h4>ساعت کاری</h4>
+                    <p>{{ shop_info.working_hours }}</p>
+                </div>
+            </div>
+
+            <div class="mini-map">
+                {% svg_icon 'location' 'mini-map-pin' %}
+                <span>{{ shop_info.address }}</span>
+            </div>
+        </div>
+
+        <div class="contact-form-box reveal-up" style="--delay:.15s">
+            <h3>ارسال پیام</h3>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {{ form.name }}
+                <div class="form-row">
+                    {{ form.phone }}
+                    {{ form.email }}
+                </div>
+                {{ form.subject }}
+                {{ form.message }}
+                <button type="submit" class="btn btn-primary btn-lg">
+                    ارسال پیام {% svg_icon 'send' %}
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

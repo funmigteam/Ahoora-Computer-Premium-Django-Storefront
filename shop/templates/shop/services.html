@@ -1,0 +1,40 @@
+{% extends 'shop/base.html' %}
+{% load static shop_extras %}
+
+{% block title %}خدمات کامپیوتری | {{ shop_info.shop_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container reveal-up">
+        <h1>خدمات کامپیوتری</h1>
+        <p>تعمیر، ارتقا، نصب نرم‌افزار، شبکه و پشتیبانی تخصصی</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="service-grid">
+            {% for service in services %}
+            <div class="service-card reveal-up" style="--delay:{{ forloop.counter0 }}00ms">
+                <div class="service-icon">{% svg_icon service.icon_class 'service-icon-svg' %}</div>
+                <h3>{{ service.title }}</h3>
+                <p>{{ service.description }}</p>
+                {% if service.price_from %}
+                <span class="service-price">شروع از {{ service.price_from|toman }}</span>
+                {% endif %}
+            </div>
+            {% empty %}
+            <p class="empty-state">در حال حاضر خدمتی ثبت نشده است.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container cta-inner reveal-up">
+        <h2>دستگاه شما نیاز به بررسی دارد؟</h2>
+        <p>همین حالا با کارشناسان ما تماس بگیرید یا به فروشگاه مراجعه کنید.</p>
+        <a href="{% url 'shop:contact' %}" class="btn btn-primary btn-lg">تماس با ما {% svg_icon 'phone' %}</a>
+    </div>
+</section>
+{% endblock %}
